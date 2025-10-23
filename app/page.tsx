@@ -109,7 +109,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-500 to-purple-500 py-8 px-4">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="text-center mb-6">
@@ -124,8 +124,8 @@ export default function Home() {
         {/* Warning Banner */}
         <div className="bg-yellow-100 border-l-4 border-yellow-500 p-4 mb-6 rounded-r-lg shadow-md">
           <p className="text-sm text-yellow-800">
-            <span className="font-bold">⚠️ Demo Mode:</span> Todos are stored in-memory and will
-            disappear when the serverless function restarts!
+            <span className="font-bold">⚠️ Demo Mode:</span> Todos are stored
+            in-memory and will disappear when the serverless function restarts!
             This shows why we need databases. 🎓
           </p>
         </div>
@@ -140,7 +140,10 @@ export default function Home() {
         {/* Main Card */}
         <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
           {/* Add Todo Form */}
-          <form onSubmit={addTodo} className="mb-6">
+          <form
+            onSubmit={addTodo}
+            className="mb-6"
+          >
             <div className="flex gap-2">
               <input
                 type="text"
@@ -155,7 +158,7 @@ export default function Home() {
                 disabled={isAdding || !newTodoText.trim()}
                 className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
-                {isAdding ? 'Adding...' : 'Add Todo'}
+                {isAdding ? "Adding..." : "Add Todo"}
               </button>
             </div>
           </form>
@@ -201,10 +204,9 @@ export default function Home() {
           {/* Stats */}
           <div className="mt-6 pt-4 border-t border-gray-200">
             <p className="text-xs text-gray-500 text-center">
-              Current session: {todos.length} {todos.length === 1 ? 'todo' : 'todos'}
-              {lastFetchTime && (
-                <> | Last fetched: {lastFetchTime}</>
-              )}
+              Current session: {todos.length}{" "}
+              {todos.length === 1 ? "todo" : "todos"}
+              {lastFetchTime && <> | Last fetched: {lastFetchTime}</>}
             </p>
           </div>
         </div>
@@ -223,5 +225,5 @@ export default function Home() {
         </div>
       </div>
     </div>
-  );
+  )
 }
