@@ -72,41 +72,49 @@ export default function Home() {
     }
   };
 
+  const toggleTodoCompletion = (id: string) => {
+    setTodos(
+      todos.map((todo: Todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo
+      )
+    )
+  }
+
   const deleteTodo = async (id: string) => {
     try {
-      setError('');
+      setError("")
 
       // Optimistic update
-      setTodos(todos.filter(todo => todo.id !== id));
+      setTodos(todos.filter((todo) => todo.id !== id))
 
       const response = await fetch(`/api/todos/${id}`, {
-        method: 'DELETE',
-      });
+        method: "DELETE",
+      })
 
       if (!response.ok) {
-        throw new Error('Failed to delete todo');
+        throw new Error("Failed to delete todo")
       }
     } catch (err) {
-      setError('Failed to delete todo');
-      console.error('Error deleting todo:', err);
+      setError("Failed to delete todo")
+      console.error("Error deleting todo:", err)
       // Refresh to get actual state
-      fetchTodos();
+      fetchTodos()
     }
-  };
+  }
 
   const getRelativeTime = (dateString: string) => {
-    const date = new Date(dateString);
-    const now = new Date();
-    const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);
+    const date = new Date(dateString)
+    const now = new Date()
+    const seconds = Math.floor((now.getTime() - date.getTime()) / 1000)
 
-    if (seconds < 60) return `${seconds}s ago`;
-    const minutes = Math.floor(seconds / 60);
-    if (minutes < 60) return `${minutes}m ago`;
-    const hours = Math.floor(minutes / 60);
-    if (hours < 24) return `${hours}h ago`;
-    const days = Math.floor(hours / 24);
-    return `${days}d ago`;
-  };
+    if (seconds < 60) return `${seconds}s ago`
+    const minutes = Math.floor(seconds / 60)
+    if (minutes < 60) return `${minutes}m ago`
+    const hours = Math.floor(minutes / 60)
+    if (hours < 24) return `${hours}h ago`
+    const days = Math.floor(hours / 24)
+    return `${days}d ago`
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-500 to-cyan-500 py-8 px-4">
@@ -182,10 +190,18 @@ export default function Home() {
               {todos.map((todo) => (
                 <div
                   key={todo.id}
-                  className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors group"
+                  className="flex items-center justify-between gap-x-3 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors group"
                 >
                   <div className="flex-1">
-                    <p className="text-gray-800">{todo.text}</p>
+                    <p
+                      className={
+                        todo.completed
+                          ? "line-through text-gray-400"
+                          : "text-gray-800"
+                      }
+                    >
+                      {todo.text}
+                    </p>
                     <p className="text-xs text-gray-500 mt-1">
                       {getRelativeTime(todo.createdAt)}
                     </p>
@@ -196,6 +212,12 @@ export default function Home() {
                   >
                     Delete
                   </button>
+                  <input
+                    type="checkbox"
+                    checked={todo.completed}
+                    onChange={() => toggleTodoCompletion(todo.id)}
+                    className="form-checkbox h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                  />
                 </div>
               ))}
             </div>
